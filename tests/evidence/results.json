@@ -1,0 +1,583 @@
+{
+  "game": "齿轮踏板",
+  "engine": "2.6.0",
+  "tickRate": 120,
+  "inputFormat": "[step before key change, KeyboardEvent.code, down]; tick 0 = before first simulation step",
+  "cases": [
+    {
+      "id": "A",
+      "title": "R2 · 四分之一圈跟随",
+      "points": 40,
+      "input": [
+        [
+          0,
+          "KeyD",
+          true
+        ],
+        [
+          52,
+          "Space",
+          true
+        ],
+        [
+          53,
+          "Space",
+          false
+        ],
+        [
+          112,
+          "KeyD",
+          false
+        ]
+      ],
+      "assertions": [
+        {
+          "step": "起点",
+          "expected": "第 160 帧站在 G0.5，脚底 Y 约 399.16，水平速度为零",
+          "actual": {
+            "tick": 160,
+            "x": 476.287,
+            "footY": 399.156,
+            "vx": 0,
+            "vy": 0,
+            "support": "G0.5",
+            "jumping": false,
+            "cleared": false,
+            "checkpoint": 0,
+            "falls": 0,
+            "crystals": 0,
+            "mode": "play"
+          },
+          "pass": true
+        },
+        {
+          "step": "连续 300 帧",
+          "expected": "接触面不变，脚底和支撑点位移误差 ≤ 0.01 px，无起跳或过关",
+          "actual": {
+            "maxError": 0.0009099253682620656,
+            "firstBadTick": null
+          },
+          "pass": true
+        },
+        {
+          "step": "终点",
+          "expected": "转动 90°，角色到达 (658.21, 446.92)，坐标误差 ≤ 0.05 px",
+          "actual": {
+            "degrees": 90.00000000000006,
+            "end": {
+              "tick": 460,
+              "x": 658.211,
+              "footY": 446.92,
+              "vx": 0,
+              "vy": 0,
+              "support": "G0.5",
+              "jumping": false,
+              "cleared": false,
+              "checkpoint": 0,
+              "falls": 0,
+              "crystals": 0,
+              "mode": "play"
+            }
+          },
+          "pass": true
+        }
+      ],
+      "images": [
+        "A-160.png",
+        "A-460.png"
+      ],
+      "failedSteps": [],
+      "pass": true
+    },
+    {
+      "id": "B",
+      "title": "R3 · 跳离轮齿",
+      "points": 40,
+      "input": [
+        [
+          0,
+          "KeyD",
+          true
+        ],
+        [
+          52,
+          "Space",
+          true
+        ],
+        [
+          53,
+          "Space",
+          false
+        ],
+        [
+          112,
+          "KeyD",
+          false
+        ],
+        [
+          160,
+          "Space",
+          true
+        ],
+        [
+          161,
+          "Space",
+          false
+        ]
+      ],
+      "assertions": [
+        {
+          "step": "独立复位并站稳",
+          "expected": "接触 G0.5，水平速度为零",
+          "actual": {
+            "tick": 160,
+            "x": 476.287,
+            "footY": 399.156,
+            "vx": 0,
+            "vy": 0,
+            "support": "G0.5",
+            "jumping": false,
+            "cleared": false,
+            "checkpoint": 0,
+            "falls": 0,
+            "crystals": 0,
+            "mode": "play"
+          },
+          "pass": true
+        },
+        {
+          "step": "起跳后 40 帧",
+          "expected": "无接触、持续上升、未过关，横向漂移 ≤ 0.01 px",
+          "actual": {
+            "maxDrift": 0,
+            "firstBadTick": null
+          },
+          "pass": true
+        },
+        {
+          "step": "分离结果",
+          "expected": "轮齿继续右移超过 25 px，角色脚底 Y 为 266.56 ± 0.05 px",
+          "actual": {
+            "padDisplacement": 25.34336891222614,
+            "end": {
+              "tick": 200,
+              "x": 476.287,
+              "footY": 266.558,
+              "vx": 0,
+              "vy": -142.667,
+              "support": null,
+              "jumping": true,
+              "cleared": false,
+              "checkpoint": 0,
+              "falls": 0,
+              "crystals": 0,
+              "mode": "play"
+            }
+          },
+          "pass": true
+        }
+      ],
+      "images": [
+        "B-160.png",
+        "B-200.png"
+      ],
+      "failedSteps": [],
+      "pass": true
+    },
+    {
+      "id": "C",
+      "title": "R1 / R4 / R5 · 通关与重开",
+      "points": 20,
+      "input": [
+        [
+          0,
+          "KeyD",
+          true
+        ],
+        [
+          42,
+          "Space",
+          true
+        ],
+        [
+          43,
+          "Space",
+          false
+        ],
+        [
+          129,
+          "KeyD",
+          false
+        ],
+        [
+          217,
+          "KeyD",
+          true
+        ],
+        [
+          217,
+          "Space",
+          true
+        ],
+        [
+          218,
+          "Space",
+          false
+        ],
+        [
+          342,
+          "Space",
+          true
+        ],
+        [
+          343,
+          "Space",
+          false
+        ],
+        [
+          505,
+          "Space",
+          true
+        ],
+        [
+          506,
+          "Space",
+          false
+        ],
+        [
+          634,
+          "Space",
+          true
+        ],
+        [
+          635,
+          "Space",
+          false
+        ],
+        [
+          702,
+          "Space",
+          true
+        ],
+        [
+          703,
+          "Space",
+          false
+        ],
+        [
+          898,
+          "Space",
+          true
+        ],
+        [
+          899,
+          "Space",
+          false
+        ],
+        [
+          982,
+          "KeyD",
+          false
+        ],
+        [
+          1024,
+          "KeyD",
+          true
+        ],
+        [
+          1024,
+          "Space",
+          true
+        ],
+        [
+          1025,
+          "Space",
+          false
+        ],
+        [
+          1118,
+          "KeyD",
+          false
+        ],
+        [
+          1220,
+          "KeyD",
+          true
+        ],
+        [
+          1220,
+          "Space",
+          true
+        ],
+        [
+          1221,
+          "Space",
+          false
+        ],
+        [
+          1433,
+          "Space",
+          true
+        ],
+        [
+          1434,
+          "Space",
+          false
+        ],
+        [
+          1527,
+          "KeyD",
+          false
+        ],
+        [
+          1615,
+          "KeyD",
+          true
+        ],
+        [
+          1615,
+          "Space",
+          true
+        ],
+        [
+          1616,
+          "Space",
+          false
+        ],
+        [
+          1733,
+          "Space",
+          true
+        ],
+        [
+          1734,
+          "Space",
+          false
+        ],
+        [
+          1949,
+          "KeyD",
+          false
+        ]
+      ],
+      "assertions": [
+        {
+          "step": "第 456 帧",
+          "expected": "到达第 1 个存档点，尚未过关",
+          "actual": {
+            "tick": 456,
+            "x": 1155.358,
+            "footY": 409,
+            "vx": 321,
+            "vy": 0,
+            "support": "D1",
+            "jumping": false,
+            "cleared": false,
+            "checkpoint": 1,
+            "falls": 0,
+            "crystals": 3,
+            "mode": "play"
+          },
+          "pass": true
+        },
+        {
+          "step": "第 843 帧",
+          "expected": "到达第 2 个存档点，尚未过关",
+          "actual": {
+            "tick": 843,
+            "x": 2199.107,
+            "footY": 442,
+            "vx": 321,
+            "vy": 0,
+            "support": "D2",
+            "jumping": false,
+            "cleared": false,
+            "checkpoint": 2,
+            "falls": 0,
+            "crystals": 15,
+            "mode": "play"
+          },
+          "pass": true
+        },
+        {
+          "step": "第 1429 帧",
+          "expected": "到达第 3 个存档点，尚未过关",
+          "actual": {
+            "tick": 1429,
+            "x": 3378.665,
+            "footY": 395,
+            "vx": 321,
+            "vy": 0,
+            "support": "D3",
+            "jumping": false,
+            "cleared": false,
+            "checkpoint": 3,
+            "falls": 0,
+            "crystals": 127,
+            "mode": "play"
+          },
+          "pass": true
+        },
+        {
+          "step": "敲响金钟",
+          "expected": "抵达 D4，结算为胜利，回放收齐 9 枚水晶、零跌落",
+          "actual": {
+            "tick": 1894,
+            "x": 4442.114,
+            "footY": 419,
+            "vx": 321,
+            "vy": 0,
+            "support": "D4",
+            "jumping": false,
+            "cleared": true,
+            "checkpoint": 3,
+            "falls": 0,
+            "crystals": 511,
+            "mode": "won"
+          },
+          "pass": true
+        },
+        {
+          "step": "按 R 重开",
+          "expected": "坐标、速度、接触面、计时、收集、存档、跌落和结算恢复为初始值",
+          "actual": {
+            "tick": 0,
+            "x": 158,
+            "footY": 480,
+            "vx": 0,
+            "vy": 0,
+            "support": "D0",
+            "jumping": false,
+            "cleared": false,
+            "checkpoint": 0,
+            "falls": 0,
+            "crystals": 0,
+            "mode": "ready"
+          },
+          "pass": true
+        }
+      ],
+      "images": [
+        "C-1429.png",
+        "C-1894.png",
+        "C-restart.png"
+      ],
+      "failedSteps": [],
+      "pass": true
+    },
+    {
+      "id": "D",
+      "title": "R4 · 跌落复位（辅助检查）",
+      "points": 0,
+      "input": [
+        [
+          0,
+          "KeyD",
+          true
+        ],
+        [
+          20,
+          "Space",
+          true
+        ],
+        [
+          21,
+          "Space",
+          false
+        ],
+        [
+          109,
+          "KeyD",
+          false
+        ],
+        [
+          241,
+          "KeyD",
+          true
+        ],
+        [
+          241,
+          "Space",
+          true
+        ],
+        [
+          242,
+          "Space",
+          false
+        ],
+        [
+          369,
+          "Space",
+          true
+        ],
+        [
+          370,
+          "Space",
+          false
+        ],
+        [
+          930,
+          "KeyD",
+          false
+        ]
+      ],
+      "assertions": [
+        {
+          "step": "故意错过落点",
+          "expected": "跌落一次，保留已有两枚水晶，在存档点 1 复位",
+          "actual": {
+            "fall": {
+              "tick": 733,
+              "x": 1787.44,
+              "footY": 795.1,
+              "vx": 321,
+              "vy": 863.5,
+              "support": null,
+              "jumping": false,
+              "cleared": false,
+              "checkpoint": 1,
+              "falls": 1,
+              "crystals": 3,
+              "mode": "play"
+            },
+            "respawn": {
+              "tick": 766,
+              "x": 1191,
+              "footY": 409,
+              "vx": 0,
+              "vy": 0,
+              "support": "D1",
+              "jumping": false,
+              "cleared": false,
+              "checkpoint": 1,
+              "falls": 1,
+              "crystals": 3,
+              "mode": "play"
+            }
+          },
+          "pass": true
+        }
+      ],
+      "images": [
+        "D-766.png"
+      ],
+      "failedSteps": [],
+      "pass": true
+    }
+  ],
+  "casesResetInput": [
+    [
+      1894,
+      "KeyR",
+      true
+    ],
+    [
+      1895,
+      "KeyR",
+      false
+    ]
+  ],
+  "score": 100,
+  "pass": true,
+  "regressionPass": true
+}

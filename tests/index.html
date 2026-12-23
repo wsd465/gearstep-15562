@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>齿轮踏板｜验收台</title>
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #10132a;
+        color: #ffefc7;
+        font:
+          16px/1.7 'Microsoft YaHei',
+          sans-serif;
+      }
+      main {
+        width: min(1100px, 94vw);
+        margin: 36px auto;
+      }
+      h1,
+      h2,
+      p {
+        margin: 10px 0;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      button,
+      a {
+        border: 0;
+        border-radius: 10px;
+        background: #ffce83;
+        color: #13192d;
+        font: 700 15px inherit;
+        padding: 11px 17px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: wait;
+      }
+      nav {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+      }
+      a,
+      button + button {
+        background: #303858;
+        color: #fff2cd;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: 0;
+        border-radius: 18px;
+        box-shadow: 0 9px 28px #06091daa;
+      }
+      section {
+        margin: 18px 0;
+        border-radius: 16px;
+        background: #1c2341;
+        padding: 20px;
+      }
+      p {
+        color: #c2cae3;
+      }
+      strong,
+      .ok {
+        color: #81ffdf;
+      }
+      .bad {
+        color: #ff9587;
+      }
+      pre {
+        overflow: auto;
+        line-height: 1.6;
+        color: #d4dcff;
+      }
+      summary {
+        cursor: pointer;
+        color: #ffce83;
+      }
+      aside {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        margin: 14px 0;
+      }
+      aside a {
+        padding: 6px 6px 1px;
+      }
+      img {
+        width: 100%;
+        display: block;
+        border-radius: 6px;
+      }
+      small {
+        padding: 6px;
+        display: block;
+      }
+      #summary {
+        font-size: 21px;
+        margin: 17px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>齿轮踏板 · 验收台</h1>
+      <p>
+        在参考工程中按 120 Hz 回放按键。点击截图保存原图，展开记录可查看输入、预期值、实测值和失败步骤。
+      </p>
+      <nav>
+        <button id="run" disabled>运行全部测试</button
+        ><button id="save" disabled>保存 JSON 和内嵌截图</button
+        ><button id="watch" disabled>观看全收集回放</button><a href="../reference/">进入游戏 ↗</a>
+      </nav>
+      <div id="summary" role="status">正在载入参考工程…</div>
+      <iframe src="../reference/?replay" title="运行中的游戏"></iframe>
+      <div id="reports"></div>
+    </main>
+    <script type="module" src="checks.mjs"></script>
+  </body>
+</html>

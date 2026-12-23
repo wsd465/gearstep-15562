@@ -1,0 +1,19 @@
+$ node tests/verify.cjs
+OS: Windows_NT 10.0.19045 x64
+Python 3.12.16
+Node v24.24.0 | Playwright 1.62.1
+PlayCanvas SHA-256: 2f54013eb7e16145669d04aee6d7e83508edb9e3e9c5160586640e81c3d28c9e
+Server: python -m http.server 8173 --bind 127.0.0.1
+Chrome 159.0.8154.108 (headless)
+starter OK | PlayCanvas 2.6.0 | WebGL 2.0 | 1280x720
+reference OK | PlayCanvas 2.6.0 | WebGL 2.0 | 1280x720
+A PASS | assertions=3 | screenshots=2 | failed=[]
+B PASS | assertions=3 | screenshots=2 | failed=[]
+C PASS | assertions=5 | screenshots=3 | failed=[]
+D PASS | assertions=1 | screenshots=1 | failed=[]
+A angle=90.000 deg | max error=0.000910 px
+B drift=0 px | pad dx=25.343 px
+C tick=1894 | cleared=true | crystals=9
+C falls=0 | reset=ready | reset tick=0
+D checkpoint=1 | respawn surface=D1
+Score 100/100 | matches evidence/results.json | browser errors=0

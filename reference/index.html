@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>齿轮踏板 · 钟楼之旅</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../assets/game.css" />
+  </head>
+  <body>
+    <main id="frame">
+      <canvas id="world" width="1280" height="720"></canvas
+      ><canvas
+        id="hud"
+        width="1280"
+        height="720"
+        aria-label="齿轮踏板。方向键移动，空格跳跃，抵达金钟，R 重开。"
+      ></canvas>
+      <div id="load">正在装配钟楼…</div>
+    </main>
+    <script src="../vendor/playcanvas-2.6.0.min.js"></script>
+    <script type="module" src="./game.mjs"></script>
+  </body>
+</html>
